@@ -1,0 +1,12 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SplitSmart Dashboard</title><link rel="stylesheet" href="{{url_for('static',filename='style.css')}}"></head>
+<body><header><b>Split<span>Smart</span></b><small>Shared expenses, made simple</small></header>
+<div class="layout"><aside><h4>WORKSPACE</h4><a class="active" href="/">Dashboard</a><a href="#users">Users</a><a href="#groups">Groups</a>
+<a href="#expenses">Expenses</a><a href="#balances">Balances</a><a href="#settlements">Settlements</a><a href="#reports">Reports</a></aside>
+<main><p class="eyebrow">OVERVIEW</p><h1>Dashboard</h1><p class="muted">A clear view of shared spending and repayments.</p>
+<section class="stats"><article><small>Total users</small><strong>{{stats.users}}</strong></article>
+<article><small>Groups</small><strong>{{stats.groups}}</strong></article><article><small>Total expenses</small><strong>₹{{"%.2f"|format(stats.total)}}</strong></article>
+<article><small>Pending settlements</small><strong>{{stats.pending}}</strong></article></section>
+<section class="panel"><h2>Getting started</h2><p>Dashboard values are loaded directly from MySQL. Use the API endpoints to manage persistent records.</p>
+<code>GET /api/users</code> <code>GET /api/groups</code> <code>GET /api/expenses</code> <code>GET /api/settlements</code></section>
+<section class="panel"><h2>Database-first application</h2><p>Expense splits are validated by the database procedure. Only completed settlements affect member balances.</p></section></main></div></body></html>
